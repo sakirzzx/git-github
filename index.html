@@ -58,25 +58,6 @@
 
     html { scroll-behavior: smooth; }
 
-    /* ---------- CUSTOM CURSOR ---------- */
-    .cursor-dot, .cursor-ring {
-      position: fixed; top: 0; left: 0;
-      pointer-events: none; z-index: 9999;
-      border-radius: 50%; transform: translate(-50%,-50%);
-    }
-    .cursor-dot { width: 6px; height: 6px; background: var(--accent); }
-    .cursor-ring {
-      width: 34px; height: 34px;
-      border: 2px solid var(--accent);
-      transition: width .2s, height .2s, border-color .2s, background .2s;
-    }
-    .cursor-ring.hover {
-      width: 50px; height: 50px;
-      border-color: var(--primary);
-      background: rgba(230,126,34,.1);
-    }
-    @media (hover:none) { .cursor-dot, .cursor-ring { display:none; } }
-
     /* ---------- LAYOUT ---------- */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
     section { padding: 5rem 0; }
@@ -161,7 +142,7 @@
       border: 1px solid rgba(230,126,34,.2);
     }
     .hero-content h1 {
-      font-size: 3.4rem; font-weight: 800;
+      font-size: 3.2rem; font-weight: 800;
       line-height: 1.15; letter-spacing: -.03em;
       color: var(--primary); margin-bottom: 1.2rem;
     }
@@ -169,7 +150,7 @@
     .typewriter {
       display: inline-block; min-height: 1.2em;
       color: var(--primary-light); font-weight: 700;
-      font-size: 2.2rem;
+      font-size: 2rem;
     }
     .typewriter::after {
       content: '|'; animation: blink 1s step-end infinite;
@@ -178,7 +159,7 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     .hero-content p {
-      font-size: 1.2rem; color: var(--text-muted);
+      font-size: 1.18rem; color: var(--text-muted);
       max-width: 550px; margin-bottom: 2.5rem; line-height: 1.5;
     }
     .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -188,7 +169,6 @@
       border-radius: 50px; font-weight: 600; font-size: 1rem;
       text-decoration: none; transition: all .25s ease;
       cursor: pointer; border: 2px solid transparent;
-      position: relative; overflow: hidden;
     }
     .btn-primary {
       background: var(--primary); color: #fff;
@@ -208,7 +188,7 @@
       transform: translateY(-2px);
     }
 
-    /* HERO AVATAR WITH YOUR PP */
+    /* HERO AVATAR — WORKS WITH pp.jpg OR FALLBACK "SM" */
     .hero-avatar {
       flex: 1 1 300px;
       display: flex; justify-content: center; align-items: center;
@@ -220,7 +200,9 @@
       box-shadow: 0 20px 40px rgba(0,0,0,.25), 0 0 0 6px var(--card-bg), 0 0 0 8px var(--accent);
       transition: transform .4s ease, box-shadow .4s ease;
       animation: float 4s ease-in-out infinite;
-      background: #111;
+      background: linear-gradient(135deg, var(--primary), #1f4b8f);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
     }
     .avatar-box:hover {
       transform: scale(1.04) rotate(-1deg);
@@ -230,6 +212,17 @@
       width: 100%; height: 100%;
       object-fit: cover;
       display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .avatar-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; font-weight: 800; color: #fff;
+      letter-spacing: 4px;
+      text-shadow: 0 8px 20px rgba(0,0,0,.15);
+      z-index: 1;
     }
     @keyframes float {
       0%,100% { transform: translateY(0); }
@@ -322,15 +315,40 @@
       transition: all .25s ease, background .4s ease;
     }
     .skill-card:hover {
-      transform: translateY(-8px) rotateX(4deg) rotateY(-4deg);
+      transform: translateY(-6px);
       border-color: var(--accent); box-shadow: var(--shadow-md);
     }
     .skill-icon { font-size: 2.8rem; margin-bottom: 1rem; color: var(--primary); }
     .skill-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: .4rem; }
     .skill-card p { color: var(--text-muted); font-size: .95rem; }
 
+    /* ---------- LEARNING NOW (replaces Projects) ---------- */
+    .learning { background: var(--soft-gray); transition: background .4s ease; }
+    .learning-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 2rem;
+    }
+    .learning-card {
+      background: var(--card-bg); border-radius: var(--radius);
+      padding: 2rem 1.8rem; box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--accent);
+      transition: transform .25s ease, box-shadow .25s ease, background .4s ease;
+    }
+    .learning-card:hover {
+      transform: translateY(-8px); box-shadow: var(--shadow-md);
+    }
+    .learning-card .emoji { font-size: 2.4rem; margin-bottom: 1rem; display: block; }
+    .learning-card h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: .6rem; }
+    .learning-card p { color: var(--text-muted); font-size: .98rem; margin-bottom: 1rem; }
+    .progress-pill {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-size: .82rem; font-weight: 700; padding: .3rem .9rem;
+      border-radius: 20px;
+    }
+
     /* ---------- TIMELINE ---------- */
-    .timeline { background: var(--soft-gray); transition: background .4s ease; }
+    .timeline { background: var(--light-bg); transition: background .4s ease; }
     .timeline-track {
       max-width: 800px; margin: 0 auto;
       position: relative; padding-left: 2.5rem;
@@ -357,44 +375,6 @@
     .timeline-item h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: .3rem; }
     .timeline-item .t-date { font-size: .9rem; color: var(--accent); font-weight: 600; margin-bottom: .6rem; }
     .timeline-item p { color: var(--text-muted); font-size: 1rem; }
-
-    /* ---------- PROJECTS ---------- */
-    .projects { background: var(--light-bg); transition: background .4s ease; }
-    .project-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
-      gap: 2rem;
-    }
-    .project-card {
-      background: var(--card-bg); border-radius: var(--radius);
-      overflow: hidden; box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-light);
-      transition: transform .25s ease, box-shadow .25s ease, background .4s ease;
-      display: flex; flex-direction: column;
-    }
-    .project-card:hover {
-      transform: translateY(-10px); box-shadow: var(--shadow-md);
-      border-color: var(--accent);
-    }
-    .project-thumb {
-      height: 160px; background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3rem; color: rgba(255,255,255,.9);
-    }
-    .project-body { padding: 1.6rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
-    .project-body h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: .6rem; }
-    .project-body p { color: var(--text-muted); font-size: .98rem; margin-bottom: 1rem; flex: 1; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-    .project-tags span {
-      background: var(--accent-soft); color: var(--accent);
-      font-size: .8rem; padding: .25rem .7rem; border-radius: 20px; font-weight: 600;
-    }
-    .project-links { display: flex; gap: 1rem; }
-    .project-links a {
-      color: var(--primary); font-weight: 600; font-size: .95rem;
-      text-decoration: none; border-bottom: 2px solid transparent;
-      transition: color .2s, border-color .2s;
-    }
-    .project-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
     /* ---------- CONTACT ---------- */
     .contact { background: var(--primary); color: #fff; transition: background .4s ease; }
@@ -459,11 +439,12 @@
       }
       .nav-links { gap: 1.1rem; flex-wrap: wrap; justify-content: center; }
       .hero { padding: 8rem 0 4rem; }
-      .hero-content h1 { font-size: 2.5rem; }
-      .typewriter { font-size: 1.8rem; }
+      .hero-content h1 { font-size: 2.4rem; }
+      .typewriter { font-size: 1.6rem; }
       .section-header h2 { font-size: 2rem; }
       .about-card { padding: 2rem 1.5rem; }
       .avatar-box { width: 230px; height: 230px; }
+      .avatar-fallback { font-size: 4.5rem; }
       section { padding: 3.5rem 0; }
       .contact-item { padding: 1.2rem 2rem; font-size: 1rem; width: 100%; justify-content: center; }
       .contact-form button { align-self: stretch; text-align: center; }
@@ -471,19 +452,17 @@
 
     @media (max-width: 480px) {
       .container { padding: 0 1.2rem; }
-      .hero-content h1 { font-size: 2.1rem; }
-      .typewriter { font-size: 1.5rem; }
+      .hero-content h1 { font-size: 2rem; }
+      .typewriter { font-size: 1.4rem; }
       .btn { padding: .8rem 1.5rem; width: 100%; text-align: center; }
       .hero-cta { flex-direction: column; }
       .avatar-box { width: 190px; height: 190px; }
+      .avatar-fallback { font-size: 3.6rem; }
       .section-header h2 { font-size: 1.8rem; }
     }
   </style>
 </head>
 <body>
-  <!-- CUSTOM CURSOR -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
   <!-- FIXED NAVIGATION -->
   <header class="navbar">
@@ -493,8 +472,8 @@
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#learning">Learning</a></li>
         <li><a href="#timeline">Journey</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
         <li>
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
@@ -509,25 +488,29 @@
       <canvas id="particles"></canvas>
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-badge">🎓 CCT · STUDENT</div>
+          <div class="hero-badge">🎓 CCT · LEARNER</div>
           <h1>
             Hi, I'm <span class="hero-highlight">Sakir Miya</span><br>
             <span class="typewriter" id="typewriter"></span>
           </h1>
           <p>
-            Student at Chitwan College of Technology (CCT) passionate about
-            technology, design, and creating digital experiences that make
-            an impact. Always learning, always growing.
+            Student at Chitwan College of Technology (CCT), currently learning
+            web development, design, and business technology. Every day I learn
+            something new — and I'm just getting started.
           </p>
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">View my work</a>
+            <a href="#learning" class="btn btn-primary">What I'm learning</a>
             <a href="#contact" class="btn btn-outline">Get in touch</a>
           </div>
         </div>
         <div class="hero-avatar">
           <div class="avatar-box">
-            <!-- YOUR PROFILE PICTURE: save your image as pp.jpg in the same folder -->
-            <img src="pp.jpg" alt="Sakir Miya profile picture">
+            <div class="avatar-fallback">SM</div>
+            <img
+              src="pp.jpg"
+              alt="Sakir Miya profile picture"
+              onerror="this.style.display='none';"
+            >
           </div>
         </div>
       </div>
@@ -539,15 +522,15 @@
         <div class="stats-grid">
           <div class="stat-item reveal">
             <h3 class="counter" data-target="4">0</h3>
-            <p>Projects built</p>
+            <p>Topics learning</p>
           </div>
           <div class="stat-item reveal">
             <h3 class="counter" data-target="6">0</h3>
-            <p>Technologies</p>
+            <p>Technologies exploring</p>
           </div>
           <div class="stat-item reveal">
             <h3 class="counter" data-target="2">0</h3>
-            <p>Years learning</p>
+            <p>Years at CCT</p>
           </div>
           <div class="stat-item reveal">
             <h3 class="counter" data-target="100">0</h3>
@@ -568,16 +551,16 @@
           <div class="about-text">
             <h3>Currently studying at CCT</h3>
             <p>
-              I'm Sakir Miya, a dedicated student at
-              <strong>Chitwan College of Technology (CCT)</strong>. My academic
-              journey is focused on bridging technology and business — learning
-              how digital solutions drive real-world value.
+              I'm Sakir Miya, a learner at
+              <strong>Chitwan College of Technology (CCT)</strong>. My journey
+              is focused on bridging technology and business — learning how
+              digital solutions drive real-world value.
             </p>
             <p>
-              I love working with modern tools, solving problems, and
-              collaborating on projects that challenge me to grow. Whether it's
-              coding, analyzing systems, or designing user-friendly experiences,
-              I bring curiosity and determination to everything I do.
+              I'm still at the beginning of my path, and that's the exciting
+              part. I love exploring modern tools, solving problems, and
+              building small things to understand how they work. Every step is
+              a lesson — and I'm here for all of it.
             </p>
             <div class="cct-tag">
               <i>📘</i> CCT · Chitwan College of Technology
@@ -586,10 +569,10 @@
           <div class="about-highlight">
             <h4>Quick highlights</h4>
             <ul>
-              <li>Student at CCT</li>
-              <li>Focus on web & business tech</li>
-              <li>Team player & problem solver</li>
-              <li>Always exploring new tech</li>
+              <li>Learner at CCT</li>
+              <li>Exploring web & business tech</li>
+              <li>Curious problem solver</li>
+              <li>Always learning something new</li>
             </ul>
           </div>
         </div>
@@ -600,47 +583,77 @@
     <section id="skills" class="skills">
       <div class="container">
         <div class="section-header reveal">
-          <h2>Skills & focus</h2>
+          <h2>What I'm learning</h2>
           <div class="underline"></div>
         </div>
         <div class="skill-bars">
           <div class="skill-bar-item reveal">
-            <div class="skill-bar-header"><span>HTML & CSS</span><span>85%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-bar-item reveal">
-            <div class="skill-bar-header"><span>JavaScript</span><span>70%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
-          </div>
-          <div class="skill-bar-item reveal">
-            <div class="skill-bar-header"><span>UI / UX Design</span><span>75%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
-          </div>
-          <div class="skill-bar-item reveal">
-            <div class="skill-bar-header"><span>Business Tech & Analytics</span><span>65%</span></div>
+            <div class="skill-bar-header"><span>HTML & CSS</span><span>65%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+          </div>
+          <div class="skill-bar-item reveal">
+            <div class="skill-bar-header"><span>JavaScript</span><span>40%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="40"></div></div>
+          </div>
+          <div class="skill-bar-item reveal">
+            <div class="skill-bar-header"><span>UI / UX Design</span><span>45%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="45"></div></div>
+          </div>
+          <div class="skill-bar-item reveal">
+            <div class="skill-bar-header"><span>Business Tech & Analytics</span><span>50%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="50"></div></div>
           </div>
         </div>
         <div class="skill-grid">
           <div class="skill-card reveal">
             <div class="skill-icon">🌐</div>
             <h3>Web Basics</h3>
-            <p>HTML, CSS, JavaScript foundations</p>
+            <p>Learning HTML, CSS & JavaScript step by step</p>
           </div>
           <div class="skill-card reveal">
             <div class="skill-icon">📊</div>
             <h3>Business Tech</h3>
-            <p>IT management & systems thinking</p>
+            <p>Understanding IT management & systems</p>
           </div>
           <div class="skill-card reveal">
             <div class="skill-icon">🎨</div>
             <h3>UI / UX</h3>
-            <p>Clean, user-friendly design</p>
+            <p>Exploring clean, user-friendly design</p>
           </div>
           <div class="skill-card reveal">
             <div class="skill-icon">📈</div>
             <h3>Analytics</h3>
-            <p>Data-driven decision making</p>
+            <p>Discovering data-driven thinking</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING NOW -->
+    <section id="learning" class="learning">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Currently learning</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="learning-grid">
+          <div class="learning-card reveal">
+            <span class="emoji">💻</span>
+            <h3>Web Development</h3>
+            <p>Building simple pages and practicing HTML, CSS, and JavaScript fundamentals.</p>
+            <span class="progress-pill">In progress</span>
+          </div>
+          <div class="learning-card reveal">
+            <span class="emoji">🎨</span>
+            <h3>UI / UX Design</h3>
+            <p>Learning layout, color, typography, and how to make interfaces feel clean and friendly.</p>
+            <span class="progress-pill">Exploring</span>
+          </div>
+          <div class="learning-card reveal">
+            <span class="emoji">📊</span>
+            <h3>Business Technology</h3>
+            <p>Studying how technology supports business decisions and digital systems at CCT.</p>
+            <span class="progress-pill">Studying</span>
           </div>
         </div>
       </div>
@@ -661,59 +674,13 @@
           </div>
           <div class="timeline-item reveal">
             <div class="t-date">2025</div>
-            <h4>Built my first web projects</h4>
-            <p>Learned HTML, CSS, and JavaScript; created small personal sites and UI designs.</p>
+            <h4>Learning web fundamentals</h4>
+            <p>Started practicing HTML and CSS, building small pages to understand how the web works.</p>
           </div>
           <div class="timeline-item reveal">
-            <div class="t-date">2026</div>
-            <h4>Portfolio & personal brand</h4>
-            <p>Launched this portfolio site and started sharing my work with the world.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2>Projects</h2>
-          <div class="underline"></div>
-        </div>
-        <div class="project-grid">
-          <div class="project-card reveal">
-            <div class="project-thumb">💻</div>
-            <div class="project-body">
-              <h3>Portfolio Website</h3>
-              <p>A responsive personal portfolio built from scratch with HTML, CSS, and JavaScript.</p>
-              <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
-              <div class="project-links">
-                <a href="#">Live Demo</a>
-                <a href="#">Code</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card reveal">
-            <div class="project-thumb">📱</div>
-            <div class="project-body">
-              <h3>College Project</h3>
-              <p>A CCT assignment focused on business technology and digital systems.</p>
-              <div class="project-tags"><span>Business Tech</span><span>Research</span></div>
-              <div class="project-links">
-                <a href="#">View</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card reveal">
-            <div class="project-thumb">🎨</div>
-            <div class="project-body">
-              <h3>UI Design Concept</h3>
-              <p>A clean, modern interface concept exploring layout, color, and typography.</p>
-              <div class="project-tags"><span>UI/UX</span><span>Figma</span></div>
-              <div class="project-links">
-                <a href="#">Preview</a>
-              </div>
-            </div>
+            <div class="t-date">Now</div>
+            <h4>Growing every day</h4>
+            <p>Continuing to learn JavaScript, design, and business tech — one small step at a time.</p>
           </div>
         </div>
       </div>
@@ -752,36 +719,11 @@
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <p>© 2026 <strong>Sakir Miya</strong> · CCT student · built with passion</p>
+      <p>© 2026 <strong>Sakir Miya</strong> · CCT learner · built with passion</p>
     </div>
   </footer>
 
   <script>
-    /* ---------- CUSTOM CURSOR ---------- */
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-
-    document.addEventListener('mousemove', e => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      dot.style.left = mouseX + 'px';
-      dot.style.top = mouseY + 'px';
-    });
-
-    function animateRing() {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
-      ring.style.left = ringX + 'px';
-      ring.style.top = ringY + 'px';
-      requestAnimationFrame(animateRing);
-    }
-    animateRing();
-
-    document.querySelectorAll('a, button, .skill-card, .project-card').forEach(el => {
-      el.addEventListener('mouseenter', () => ring.classList.add('hover'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
-    });
-
     /* ---------- DARK MODE ---------- */
     const themeToggle = document.getElementById('themeToggle');
     themeToggle.addEventListener('click', () => {
@@ -790,7 +732,7 @@
     });
 
     /* ---------- TYPEWRITER ---------- */
-    const words = ['Web Developer', 'CCT Student', 'Problem Solver', 'Tech Enthusiast'];
+    const words = ['a Web Learner', 'a CCT Student', 'Curious About Tech', 'Always Growing'];
     const typeEl = document.getElementById('typewriter');
     let wordIndex = 0, charIndex = 0, deleting = false;
 
@@ -929,7 +871,6 @@
         ctx.fill();
       });
 
-      // connecting lines
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
